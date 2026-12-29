@@ -1,0 +1,2 @@
+MediaPipe Tasks Vision 0.10.17 and the hand landmark model, Copyright The MediaPipe Authors, Apache License 2.0
+https://github.com/google-ai-edge/mediapipe

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Fly a paper kite over Indian roofs, cross strings and cut your friends' kites. Free, in the browser.">
+<meta name="theme-color" content="#f7ead0">
+<title>KiteFight</title>
+<style>
+html,body{margin:0;height:100%;background:#f7ead0;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+canvas{display:block}canvas:focus{outline:none}
+#wait,#turn{position:fixed;inset:0;background:#f7ead0;color:#2a201c;font:max(18px,2.6vmin)/1.4 system-ui,sans-serif}
+#wait{transition:opacity .35s}
+#wait svg{position:absolute;inset:0;width:100%;height:100%}
+#name{position:absolute;left:6vw;bottom:11vh;width:min(44vw,80vh);height:auto}
+#say{position:absolute;left:7vw;bottom:5vh;max-width:80vw}
+#turn{display:none;place-items:center;text-align:center;font-size:7vw}
+@media (orientation:portrait) and (pointer:coarse){#turn{display:grid}}
+</style>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+<script src="page/page.js"></script>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<div id="wait">
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path id="string" fill="none" stroke="#2a201c" stroke-width="2.5"/>
+<g id="kite"><path d="M0-96 88 0 0 112-88 0z" fill="#f2ad24"/><path d="M0-96 88 0 0 0zM0 112-88 0 0 0z" fill="#cf3426"/><circle r="25" fill="#f7ead0"/>
+<path d="M0-96V112M-88 0Q0-86 88 0" fill="none" stroke="#2a201c" stroke-width="4"/><path d="M0 112-17 146H17z" fill="#1f5c96"/></g>
+</svg>
+<img id="name" src="page/title.png" alt="KiteFight"><div id="say" role="status">The kite is going up</div>
+</div>
+<div id="turn">Turn your phone sideways<br>फ़ोन को आड़ा कीजिए</div>
+<script src="index.js"></script>
+<script>
+// Godot copies the depth of every picture as well. Nothing in this game reads it, and on Windows it costs half the time of a picture.
+const gl = self.WebGL2RenderingContext?.prototype, blit = gl?.blitFramebuffer;
+if (gl) gl.blitFramebuffer = function (...a) { a[8] &= 0x4000; if (a[8]) blit.apply(this, a); };
+// the kite climbs its string while the game is loading
+const $ = (i) => document.getElementById(i), kite = $('kite'), string = $('string'), say = $('say');
+let goal = 0, now = 0, up = true;
+(function fly(t) {
+	now += (goal - now) * 0.05;
+	const x = 1000 + 240 * now + Math.sin(t / 900) * 14, y = 640 - 380 * now + Math.sin(t / 640) * 10;
+	kite.setAttribute('transform', `translate(${x} ${y}) rotate(${Math.sin(t / 780) * 9 + 12 * (1 - now)})`);
+	string.setAttribute('d', `M820 960Q${(820 + x) / 2 + 40} ${(960 + y) / 2 + 60} ${x} ${y - 10}`);
+	if (up) requestAnimationFrame(fly);
+})(0);
+const fail = (e) => { console.error(e); say.textContent = 'The game could not start here: ' + (e.message || e) + '. A newer browser helps, or the Android app.'; };
+const missing = Engine.getMissingFeatures({ threads: false });
+if (missing.length) fail(missing.join(', '));
+else new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":19577784,"index.wasm":37685705},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame({ onProgress: (n, all) => { goal = all ? n / all : goal; } }).then(() => {
+	$('wait').style.opacity = 0; setTimeout(() => { up = false; $('wait').remove(); }, 400);
+}, fail);
+// phones: the first tap makes room for the sky
+if (matchMedia('(pointer: coarse)').matches) addEventListener('pointerup', async () => {
+	try { await document.documentElement.requestFullscreen(); await screen.orientation.lock('landscape'); } catch (e) { /* not allowed here, it works without */ }
+}, { once: true });
+</script>
+</body>
+</html>
+
