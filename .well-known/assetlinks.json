@@ -1,0 +1,14 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.rajgop1.kitefight",
+      "sha256_cert_fingerprints": [
+        "A3:8B:44:03:03:E0:B5:51:1C:C8:74:7E:B5:D7:19:5E:80:2D:F1:B0:39:07:56:F7:C7:65:03:EA:ED:CE:BC:B0",
+        "F7:4B:CF:D7:BA:61:00:75:29:97:89:73:CD:F2:64:5C:AF:B6:C8:DD:57:B7:91:44:09:31:3A:5E:19:17:4D:01",
+        "A6:E5:AE:09:62:45:00:CD:F9:FF:AC:B0:50:D4:5E:2C:F1:E1:08:59:73:D7:93:F0:59:04:CD:BC:13:CE:7A:E7"
+      ]
+    }
+  }
+]
