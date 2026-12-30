@@ -50,7 +50,7 @@ let goal = 0, now = 0, up = true;
 const fail = (e) => { console.error(e); say.textContent = 'The game could not start here: ' + (e.message || e) + '. A newer browser helps, or the Android app.'; };
 const missing = Engine.getMissingFeatures({ threads: false });
 if (missing.length) fail(missing.join(', '));
-else new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":19778904,"index.wasm":37685705},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame({ onProgress: (n, all) => { goal = all ? n / all : goal; } }).then(() => {
+else new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":22323468,"index.wasm":37685705},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame({ onProgress: (n, all) => { goal = all ? n / all : goal; } }).then(() => {
 	$('wait').style.opacity = 0; setTimeout(() => { up = false; $('wait').remove(); }, 400);
 }, fail);
 // phones: the first tap makes room for the sky
