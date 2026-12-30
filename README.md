@@ -1,5 +1,5 @@
 # KiteFight
 
-Kite battles over Indian roofs, in the browser: https://rajgop1.github.io/kitefight-web/
+Kite battles over Indian roofs, in the browser: https://kitefight.in/
 
-Privacy policy: https://rajgop1.github.io/kitefight-web/privacy.html
+Privacy policy: https://kitefight.in/privacy.html
